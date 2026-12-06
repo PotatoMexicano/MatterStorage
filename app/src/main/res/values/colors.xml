@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores principais (claro) -->
+    <color name="primary">#FF2F6F6B</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FFDCEBE9</color>
+    <color name="on_primary_container">#FF1E4D4A</color>
+    <color name="fab_container">#FFC9E4E1</color>
+
+    <!-- Fundos e textos -->
+    <color name="background">#FFF4F8F7</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="on_background">#FF1C2B2A</color>
+    <color name="on_surface_variant">#FF52625F</color>
+
+    <!-- Bordas -->
+    <color name="outline">#FF9DB5B2</color>
+    <color name="outline_variant">#FFB9CCCA</color>
+
+    <!-- Erro / ação destrutiva -->
+    <color name="error">#FFB3261E</color>
+
+    <!-- Básicas -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

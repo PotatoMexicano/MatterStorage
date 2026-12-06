@@ -1,0 +1,106 @@
+<resources>
+
+    <string name="app_name">Matter Storage</string>
+
+    <!-- common -->
+    <string name="common_backButton_description">Back</string>
+    <string name="common_cancelButton_text">Cancel</string>
+    <string name="common_noRoom_text">No room</string>
+    <string name="common_lightbulbIcon_description">Light bulb</string>
+    <string name="common_plugIcon_description">Plug</string>
+    <string name="common_sensorIcon_description">Sensor</string>
+    <string name="common_switchIcon_description">Switch</string>
+    <string name="common_thermostatIcon_description">Thermostat</string>
+    <string name="common_cameraIcon_description">Camera</string>
+    <string name="common_lockIcon_description">Lock</string>
+    <string name="common_fanIcon_description">Fan</string>
+
+    <!-- biometric -->
+    <string name="biometric_prompt_title">Unlock Matter Vault</string>
+    <string name="biometric_unlockButton_text">Use biometrics</string>
+    <string name="biometric_noBiometric_message">No biometrics or screen lock set up on this device</string>
+    <string name="biometric_caption_text">Your codes, protected on this device</string>
+
+    <!-- home -->
+    <string name="home_topBar_title">My devices</string>
+    <string name="home_settingsButton_description">Settings</string>
+    <string name="home_searchField_placeholder">Search by name, brand or model</string>
+    <string name="home_allChip_text">All</string>
+    <string name="home_addButton_description">Add device</string>
+    <string name="home_emptyState_title">No devices yet</string>
+    <string name="home_emptyState_message">Add your first one by scanning the QR code on its label or entering the manual code.</string>
+    <string name="home_emptyState_addButton_text">Add the first one</string>
+    <string name="home_noResults_title">No results</string>
+    <string name="home_noResults_message">Try another name, brand or model, or pick a different room.</string>
+
+    <!-- addDevice -->
+    <string name="addDevice_topBar_title">Add device</string>
+    <string name="addDevice_scanOption_text">Scan QR code</string>
+    <string name="addDevice_manualOption_text">Enter code manually</string>
+    <string name="addDevice_question_text">How do you want to register the code?</string>
+    <string name="addDevice_scanOption_hint">Use the camera on the label</string>
+    <string name="addDevice_manualOption_hint">11 or 21 digits</string>
+
+    <!-- addDeviceDetails -->
+    <string name="addDeviceDetails_topBar_title">New device</string>
+    <string name="addDeviceDetails_nameField_label">Name</string>
+    <string name="addDeviceDetails_nameField_error">Enter a name</string>
+    <string name="addDeviceDetails_roomField_label">Room</string>
+    <string name="addDeviceDetails_brandField_label">Brand</string>
+    <string name="addDeviceDetails_modelField_label">Model</string>
+    <string name="addDeviceDetails_qrField_label">QR code</string>
+    <string name="addDeviceDetails_qrField_error">Use a code that starts with MT:</string>
+    <string name="addDeviceDetails_manualField_label">Manual code (optional)</string>
+    <string name="addDeviceDetails_saveButton_text">Save</string>
+    <string name="addDeviceDetails_duplicateDialog_title">Code already registered</string>
+    <string name="addDeviceDetails_duplicateDialog_message">This QR code is already registered in “%1$s”. Save anyway?</string>
+    <string name="addDeviceDetails_duplicateDialog_confirmText">Save anyway</string>
+    <string name="addDeviceDetails_iconPicker_label">Icon</string>
+
+    <!-- deviceDetail -->
+    <string name="deviceDetail_deleteButton_description">Delete device</string>
+    <string name="deviceDetail_qrRow_label">QR code</string>
+    <string name="deviceDetail_manualRow_label">Manual code</string>
+    <string name="deviceDetail_revealButton_text">Reveal</string>
+    <string name="deviceDetail_hideButton_text">Hide</string>
+    <string name="deviceDetail_secretRow_empty">Not provided</string>
+    <string name="deviceDetail_notes_label">Notes</string>
+    <string name="deviceDetail_notes_empty">No notes</string>
+    <string name="deviceDetail_showQrButton_text">Show QR</string>
+    <string name="deviceDetail_copyButton_text">Copy code</string>
+    <string name="deviceDetail_editButton_text">Edit</string>
+    <string name="deviceDetail_deleteDialog_title">Delete device?</string>
+    <string name="deviceDetail_deleteDialog_message">This action cannot be undone.</string>
+    <string name="deviceDetail_deleteDialog_confirmText">Delete</string>
+    <string name="deviceDetail_notFound_message">Device not found</string>
+    <string name="deviceDetail_notFound_title">Not found</string>
+    <string name="deviceDetail_copyButton_label">Matter code</string>
+
+    <!-- deviceShare -->
+    <string name="deviceShare_instruction_text">Scan this code in your home app to register the device</string>
+    <string name="deviceShare_qrImage_description">QR code for %1$s</string>
+    <string name="deviceShare_closeButton_description">Close</string>
+    <string name="deviceShare_brightness_text">Screen brightness increased</string>
+
+    <!-- settings -->
+    <string name="settings_topBar_title">Settings</string>
+    <string name="settings_appearanceSection_title">Appearance</string>
+    <string name="settings_themeSelector_label">Theme</string>
+    <string name="settings_lightThemeOption_text">Light</string>
+    <string name="settings_darkThemeOption_text">Dark</string>
+    <string name="settings_systemThemeOption_text">System</string>
+    <string name="settings_securitySection_title">Security</string>
+    <string name="settings_biometricSwitch_label">Use biometrics</string>
+    <string name="settings_biometricSwitch_hint">Ask for fingerprint when opening the app</string>
+    <string name="settings_languageSection_title">Language</string>
+    <string name="settings_languageRow_label">App language</string>
+    <string name="settings_languageDialog_title">App language</string>
+    <string name="settings_systemLanguageOption_text">Follow system</string>
+    <string name="settings_version_text">Version %1$s</string>
+    <string name="settings_copyright_text">© 2026 %1$s.</string>
+    <string name="settings_rightsReserved_text">All rights reserved.</string>
+
+    <!-- qrScanner -->
+    <string name="qrScanner_readError_message">Couldn\'t read the QR code</string>
+    <string name="qrScanner_emptyContent_message">QR code has no content</string>
+</resources>
