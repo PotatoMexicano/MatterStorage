@@ -32,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
@@ -40,7 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.matterstorage.R
+import com.example.matterstorage.domain.dto.Ecosystem
 import com.example.matterstorage.view.components.AppScaffold
+import com.example.matterstorage.view.components.EcosystemPicker
 import com.example.matterstorage.view.components.IconPicker
 import com.example.matterstorage.view.components.SuggestionChips
 
@@ -69,7 +73,8 @@ fun AddDeviceDetailsScreen(
         onBrandChange = viewModel::onBrandChange,
         onQRCodeChange = viewModel::onQRCodeChange,
         onManualCodeChange = viewModel::onManualCodeChange,
-        onIconChange = viewModel::onIconChange
+        onIconChange = viewModel::onIconChange,
+        onEcosystemToggle = viewModel::onEcosystemToggled
     )
 }
 
@@ -86,6 +91,7 @@ fun AddDeviceDetailsContent(
     onQRCodeChange: (String) -> Unit = {},
     onManualCodeChange: (String) -> Unit = {},
     onIconChange: (String) -> Unit = {},
+    onEcosystemToggle: (Ecosystem) -> Unit = {},
 
     onSaveClick: () -> Unit = {},
     onDuplicateConfirmed: () -> Unit = {},
@@ -186,9 +192,11 @@ fun AddDeviceDetailsContent(
 
             FormField(
                 label = stringResource(R.string.addDeviceDetails_qrField_label),
-                value = uiState.qrCode,
+                value = uiState.qrCode.removePrefix("MT:"),
                 onValueChange = onQRCodeChange,
                 isError = uiState.qrError,
+                prefix = "MT:",
+                capitalization = KeyboardCapitalization.Characters,
                 supportingText = if (uiState.qrError) stringResource(R.string.addDeviceDetails_qrField_error) else null
             )
 
@@ -198,6 +206,17 @@ fun AddDeviceDetailsContent(
                 onValueChange = onManualCodeChange,
                 imeAction = ImeAction.Done,
                 keyboardType = KeyboardType.Number
+            )
+
+            Text(
+                text = stringResource(R.string.addDeviceDetails_ecosystemPicker_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 8.dp)
+            )
+            EcosystemPicker(
+                selected = uiState.ecosystems,
+                onToggle = onEcosystemToggle
             )
 
             Spacer(Modifier.weight(1f))
@@ -250,7 +269,9 @@ fun FormField(
     supportingText: String? = null,
     imeAction: ImeAction = ImeAction.Next,
     keyboardType: KeyboardType = KeyboardType.Text,
-    visualTransformation: VisualTransformation = VisualTransformation.None
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    prefix: String? = null,
+    capitalization: KeyboardCapitalization = KeyboardCapitalization.None,
 ) {
     val shape = RoundedCornerShape(12.dp)
     var focused by remember { mutableStateOf(false) }
@@ -274,9 +295,19 @@ fun FormField(
             singleLine = singleLine,
             isError = isError,
             shape = shape,
+            leadingIcon = prefix?.let {
+                {
+                    Text(
+                        text = it,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            },
             keyboardOptions = KeyboardOptions(
                 imeAction = imeAction,
-                keyboardType = keyboardType
+                keyboardType = keyboardType,
+                capitalization = capitalization
             ),
             visualTransformation = visualTransformation,
             colors = TextFieldDefaults.colors(

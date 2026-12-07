@@ -6,7 +6,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.PersistableBundle
 
-fun copyToClipboard(context: Context, label: String, text: String) {
+fun copyToClipboard(context: Context, label: String, text: String?) {
+
+    if (text.isNullOrBlank()) return
+    
     val clipboard = context.getSystemService(ClipboardManager::class.java)
     val clip = ClipData.newPlainText(label, text)
 

@@ -46,7 +46,7 @@
     <string name="addDeviceDetails_brandField_label">Marca</string>
     <string name="addDeviceDetails_modelField_label">Modelo</string>
     <string name="addDeviceDetails_qrField_label">Código QR</string>
-    <string name="addDeviceDetails_qrField_error">Use um código que comece com MT:</string>
+    <string name="addDeviceDetails_qrField_error">Informe o código depois de MT:</string>
     <string name="addDeviceDetails_manualField_label">Código manual (opcional)</string>
     <string name="addDeviceDetails_saveButton_text">Salvar</string>
     <string name="addDevice_question_text">Como você quer cadastrar o código?</string>
@@ -56,6 +56,7 @@
     <string name="addDeviceDetails_duplicateDialog_message">Este código QR já está cadastrado em “%1$s”. Salvar mesmo assim?</string>
     <string name="addDeviceDetails_duplicateDialog_confirmText">Salvar mesmo assim</string>
     <string name="addDeviceDetails_iconPicker_label">Ícone</string>
+    <string name="addDeviceDetails_ecosystemPicker_label">Já adicionado em</string>
 
     <!-- deviceDetail -->
     <string name="deviceDetail_deleteButton_description">Excluir dispositivo</string>
@@ -75,6 +76,7 @@
     <string name="deviceDetail_notFound_message">Dispositivo não encontrado</string>
     <string name="deviceDetail_notFound_title">Não encontrado</string>
     <string name="deviceDetail_copyButton_label">Código Matter</string>
+    <string name="deviceDetail_ecosystems_label">Adicionado em</string>
 
     <!-- deviceShare -->
     <string name="deviceShare_instruction_text">Escaneie este código no app da sua casa para registrar o aparelho</string>

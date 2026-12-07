@@ -14,7 +14,7 @@ data class DeviceItem(
     val qrPayload: String = "",
     val manualCode: String? = null,
     val notes: String? = null,
-    val ecosystems: List<String> = emptyList(),
+    val ecosystems: List<Ecosystem> = emptyList(),
 ){
     override fun toString(): String = "DeviceItem(id=$id, name=$name)"
 }

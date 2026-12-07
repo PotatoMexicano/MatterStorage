@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.matterstorage.data.repository.DeviceRepository
 import com.example.matterstorage.domain.dto.DeviceItem
+import com.example.matterstorage.domain.dto.Ecosystem
 import com.example.matterstorage.navigation.AddDeviceDetails
 import com.example.matterstorage.navigation.EditDevice
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -46,7 +47,8 @@ class AddDeviceDetailsViewModel @Inject constructor(
                         model = device.model.orEmpty(),
                         qrCode = device.qrPayload,
                         manualCode = device.manualCode.orEmpty(),
-                        iconKey = device.iconKey
+                        iconKey = device.iconKey,
+                        ecosystems = device.ecosystems
                     )
                 }
             }
@@ -67,14 +69,18 @@ class AddDeviceDetailsViewModel @Inject constructor(
     fun onNameChange(input: String) = _uiState.update { it.copy(name = input) }
     fun onRoomChange(input: String) = _uiState.update { it.copy(room = input) }
     fun onBrandChange(input: String) = _uiState.update { it.copy(brand = input) }
-    fun onQRCodeChange(input: String) = _uiState.update { it.copy(qrCode = input) }
+    fun onQRCodeChange(input: String) {
+        val suffix = input.trim().uppercase().removePrefix("MT:")
+        _uiState.update { it.copy(qrCode = "MT:$suffix") }
+    }
+
     fun onManualCodeChange(input: String) = _uiState.update { it.copy(manualCode = input) }
 
     fun onSaveClick(onSaved: () -> Unit) {
         val state = _uiState.value
 
         val nameError = state.name.isBlank()
-        val qrError = !state.qrCode.startsWith("MT:")
+        val qrError = state.qrCode.removePrefix("MT:").isBlank()
 
         _uiState.update { it.copy(nameError = nameError, qrError = qrError) }
         if (nameError || qrError) return
@@ -110,7 +116,8 @@ class AddDeviceDetailsViewModel @Inject constructor(
             model = state.model.trim().ifBlank { null },
             qrPayload = state.qrCode.trim(),
             manualCode = state.manualCode.trim().ifBlank { null },
-            iconKey = state.iconKey
+            iconKey = state.iconKey,
+            ecosystems = state.ecosystems
         )
 
         if (editingId == null) repository.add(device) else repository.update(device)
@@ -118,6 +125,12 @@ class AddDeviceDetailsViewModel @Inject constructor(
     }
 
     fun onIconChange(key: String) = _uiState.update { it.copy(iconKey = key) }
+
+    fun onEcosystemToggled(ecosystem: Ecosystem) = _uiState.update { state ->
+        val updated = if (ecosystem in state.ecosystems) state.ecosystems - ecosystem
+        else state.ecosystems + ecosystem
+        state.copy(ecosystems = updated)
+    }
 }
 
 
@@ -131,7 +144,8 @@ data class AddDeviceDetailsUIState(
     val nameError: Boolean = false,
     val qrError: Boolean = false,
     val duplicateName: String? = null,
-    val iconKey: String = "lightbulb"
+    val iconKey: String = "lightbulb",
+    val ecosystems: List<Ecosystem> = emptyList(),
 ) {
     override fun toString(): String = "AddDeviceDetailsUIState(name=$name)"
 }

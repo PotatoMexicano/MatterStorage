@@ -49,13 +49,14 @@
     <string name="addDeviceDetails_brandField_label">Brand</string>
     <string name="addDeviceDetails_modelField_label">Model</string>
     <string name="addDeviceDetails_qrField_label">QR code</string>
-    <string name="addDeviceDetails_qrField_error">Use a code that starts with MT:</string>
+    <string name="addDeviceDetails_qrField_error">Enter the code after MT:</string>
     <string name="addDeviceDetails_manualField_label">Manual code (optional)</string>
     <string name="addDeviceDetails_saveButton_text">Save</string>
     <string name="addDeviceDetails_duplicateDialog_title">Code already registered</string>
     <string name="addDeviceDetails_duplicateDialog_message">This QR code is already registered in “%1$s”. Save anyway?</string>
     <string name="addDeviceDetails_duplicateDialog_confirmText">Save anyway</string>
     <string name="addDeviceDetails_iconPicker_label">Icon</string>
+    <string name="addDeviceDetails_ecosystemPicker_label">Already added to</string>
 
     <!-- deviceDetail -->
     <string name="deviceDetail_deleteButton_description">Delete device</string>
@@ -75,6 +76,7 @@
     <string name="deviceDetail_notFound_message">Device not found</string>
     <string name="deviceDetail_notFound_title">Not found</string>
     <string name="deviceDetail_copyButton_label">Matter code</string>
+    <string name="deviceDetail_ecosystems_label">Added to</string>
 
     <!-- deviceShare -->
     <string name="deviceShare_instruction_text">Scan this code in your home app to register the device</string>

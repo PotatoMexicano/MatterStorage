@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.example.matterstorage.domain.dto.Ecosystem
 
 @Entity(
     tableName = "devices",
@@ -39,6 +40,9 @@ data class DeviceEntity(
 
     @ColumnInfo(name = "manual_code")
     val manualCode: String?,
+
+    @ColumnInfo(name = "ecosystem")
+    val ecosystem: String? = null,
 
     val notes: String?
 )

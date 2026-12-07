@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.fastJoinToString
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.matterstorage.R
@@ -56,38 +57,40 @@ fun DeviceDetailScreen(
     viewModel: DeviceDetailViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-
     val clipLabel = stringResource(R.string.deviceDetail_copyButton_label)
-
     val device by viewModel.device.collectAsStateWithLifecycle()
+
+    DeviceDetailContent(
+        device = device,
+
+        toBack = toBack,
+        navigateToShare = navigateToShare,
+        onDeleteConfirmed = {
+            viewModel.onDeleteConfirmed()
+            toBack()
+        },
+        onEditClick = navigateToEdit,
+        onCopyClick = {
+            copyToClipboard(context, clipLabel, device?.qrPayload)
+        })
+}
+
+@Composable
+private fun DeviceDetailContent(
+    device: DeviceItem?,
+
+    toBack: () -> Unit,
+    navigateToShare: () -> Unit,
+
+    onEditClick: () -> Unit = {},
+    onCopyClick: () -> Unit = {},
+    onDeleteConfirmed: () -> Unit = {},
+) {
+    var manualRevealed by remember { mutableStateOf(false) }
+    val actionDescription = stringResource(R.string.deviceDetail_deleteButton_description)
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    if (showDeleteDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteDialog = false },
-            title = { Text(stringResource(R.string.deviceDetail_deleteDialog_title)) },
-            text = { Text(stringResource(R.string.deviceDetail_deleteDialog_message)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    showDeleteDialog = false
-                    viewModel.onDeleteConfirmed()
-                    toBack()
-                }) {
-                    Text(
-                        stringResource(R.string.deviceDetail_deleteDialog_confirmText),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
-                    Text(stringResource(R.string.common_cancelButton_text))
-                }
-            })
-    }
-
-    val current = device
-    if (current == null) {
+    if (device == null) {
         AppScaffold(
             title = "Não encontrado", navigation = toBack
         ) { padding ->
@@ -103,35 +106,24 @@ fun DeviceDetailScreen(
         return
     }
 
-    DeviceDetailContent(
-        device = current,
-        toBack = toBack,
-        navigateToShare = navigateToShare,
-        onEditClick = navigateToEdit,
-        onDeleteClick = { showDeleteDialog = true },
-        onCopyClick = {
-            copyToClipboard(context, clipLabel, current.qrPayload)
-        })
-}
-
-@Composable
-private fun DeviceDetailContent(
-    device: DeviceItem,
-    toBack: () -> Unit,
-    navigateToShare: () -> Unit,
-    onEditClick: () -> Unit = {},
-    onCopyClick: () -> Unit = {},
-    onDeleteClick: () -> Unit = {}
-) {
-    var manualRevealed by remember { mutableStateOf(false) }
-    val actionDescription = stringResource(R.string.deviceDetail_deleteButton_description)
+    if (showDeleteDialog) {
+        DeleteDeviceDialog(
+            onConfirm = {
+                showDeleteDialog = false
+                onDeleteConfirmed()
+            },
+            onDismiss = {
+                showDeleteDialog = false
+            }
+        )
+    }
 
     AppScaffold(
         title = device.name,
         navigation = toBack,
         actionDescription = actionDescription,
         actionIcon = Icons.Default.Delete,
-        action = onDeleteClick
+        action = { showDeleteDialog = true }
     ) { padding ->
 
         Column(
@@ -219,9 +211,9 @@ private fun DeviceDetailContent(
                 }
             }
 
-            Spacer(Modifier.height(15.dp))
-
             device.notes?.let { notes ->
+                Spacer(Modifier.height(15.dp))
+
                 AppSurface {
                     Column(
                         modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.Center
@@ -232,6 +224,22 @@ private fun DeviceDetailContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(notes)
+                    }
+                }
+            }
+
+            if (device.ecosystems.isNotEmpty()) {
+                Spacer(Modifier.height(15.dp))
+
+                AppSurface {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            stringResource(R.string.deviceDetail_ecosystems_label),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Text(device.ecosystems.fastJoinToString(", ") { it.displayName })
                     }
                 }
             }
@@ -265,6 +273,27 @@ private fun DeviceDetailContent(
     }
 }
 
+@Composable
+fun DeleteDeviceDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.deviceDetail_deleteDialog_title)) },
+        text = { Text(stringResource(R.string.deviceDetail_deleteDialog_message)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(
+                    stringResource(R.string.deviceDetail_deleteDialog_confirmText),
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancelButton_text))
+            }
+        })
+}
+
 @Preview(showSystemUi = true)
 @Composable
 private fun DeviceDetailPreview() {
@@ -279,6 +308,22 @@ private fun DeviceDetailPreview() {
             qrPayload = "MT:TESTE-LAMPADA",
             manualCode = "3497011233",
             notes = "Etiqueta atrás da base",
-            ecosystems = listOf("APPLE"),
-        ), toBack = {}, navigateToShare = {}, onDeleteClick = { })
+            ecosystems = emptyList(),
+        ), toBack = {}, navigateToShare = {}, onDeleteConfirmed = {})
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun DeviceDetailEmptyPreview() {
+    DeviceDetailContent(
+        device = null,
+        navigateToShare = {},
+        toBack = {}
+    )
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun DeviceDetailAlertDialogreview() {
+    DeleteDeviceDialog({}, {})
 }

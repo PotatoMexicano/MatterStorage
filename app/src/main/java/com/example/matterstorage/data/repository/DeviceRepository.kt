@@ -3,6 +3,7 @@ package com.example.matterstorage.data.repository
 import com.example.matterstorage.data.dao.DeviceDao
 import com.example.matterstorage.data.dao.RoomDao
 import com.example.matterstorage.domain.dto.DeviceItem
+import com.example.matterstorage.domain.dto.Ecosystem
 import com.example.matterstorage.domain.models.DeviceEntity
 import com.example.matterstorage.domain.models.DeviceWithRoom
 import com.example.matterstorage.domain.models.RoomEntity
@@ -84,6 +85,7 @@ private fun DeviceWithRoom.toItem() = DeviceItem(
     qrPayload = device.qrPayload,
     manualCode = device.manualCode,
     notes = device.notes,
+    ecosystems = device.ecosystem.toEcosystem()
 )
 
 private fun DeviceItem.toEntity(roomId: String?) = DeviceEntity(
@@ -95,5 +97,12 @@ private fun DeviceItem.toEntity(roomId: String?) = DeviceEntity(
     model = model,
     qrPayload = qrPayload,
     manualCode = manualCode,
-    notes = notes
+    notes = notes,
+    ecosystem = ecosystems.toColumn()
 )
+
+private fun List<Ecosystem>.toColumn(): String? =
+    if (isEmpty()) null else joinToString(",") { it.key }
+
+private fun String?.toEcosystem(): List<Ecosystem> =
+    this?.split(",")?.mapNotNull { Ecosystem.fromKey(it.trim()) }.orEmpty()

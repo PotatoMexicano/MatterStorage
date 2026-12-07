@@ -10,9 +10,11 @@ import com.example.matterstorage.domain.models.RoomEntity
 
 @Database(
     entities = [RoomEntity::class, DeviceEntity::class],
-    version = 2,
+    version = 1,
     exportSchema = true,
-    autoMigrations = [AutoMigration(1,2)]
+    autoMigrations = [
+
+    ]
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun deviceDao(): DeviceDao
