@@ -7,6 +7,7 @@
     <string name="common_cancelButton_text">Cancel</string>
     <string name="common_noRoom_text">No room</string>
     <string name="common_lightbulbIcon_description">Light bulb</string>
+    <string name="common_lightstripIcon_description">Lightstrip</string>
     <string name="common_plugIcon_description">Plug</string>
     <string name="common_sensorIcon_description">Sensor</string>
     <string name="common_switchIcon_description">Switch</string>
@@ -57,6 +58,13 @@
     <string name="addDeviceDetails_duplicateDialog_confirmText">Save anyway</string>
     <string name="addDeviceDetails_iconPicker_label">Icon</string>
     <string name="addDeviceDetails_ecosystemPicker_label">Already added to</string>
+    <string name="addDeviceDetails_qrField_errorNotMatter">This QR doesn\'t look like a Matter code</string>
+    <string name="addDeviceDetails_qrField_errorIncomplete">Incomplete code</string>
+    <string name="addDeviceDetails_qrField_errorCharacters">Use only uppercase letters, numbers, hyphen and period</string>
+    <string name="addDeviceDetails_qrField_errorFormat">Invalid code. Check that it was copied in full</string>
+    <string name="addDeviceDetails_qrField_validHint">Valid Matter code · Vendor %1$s · Product %2$s</string>
+    <string name="addDeviceDetails_qrField_warningHint">Code read, but with an unusual format. Check that it is correct</string>
+
 
     <!-- deviceDetail -->
     <string name="deviceDetail_deleteButton_description">Delete device</string>

@@ -2,6 +2,7 @@ package com.example.matterstorage.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.migration.Migration
 import com.example.matterstorage.data.dao.DeviceDao
 import com.example.matterstorage.data.dao.RoomDao
 import com.example.matterstorage.data.database.AppDatabase

@@ -7,6 +7,7 @@
     <string name="common_cancelButton_text">Cancelar</string>
     <string name="common_noRoom_text">Sem cômodo</string>
     <string name="common_lightbulbIcon_description">Lâmpada</string>
+    <string name="common_lightstripIcon_description">Fita LED</string>
     <string name="common_plugIcon_description">Tomada</string>
     <string name="common_sensorIcon_description">Sensor</string>
     <string name="common_switchIcon_description">Interruptor</string>
@@ -57,6 +58,13 @@
     <string name="addDeviceDetails_duplicateDialog_confirmText">Salvar mesmo assim</string>
     <string name="addDeviceDetails_iconPicker_label">Ícone</string>
     <string name="addDeviceDetails_ecosystemPicker_label">Já adicionado em</string>
+    <string name="addDeviceDetails_qrField_errorNotMatter">Este QR não parece ser um código Matter</string>
+    <string name="addDeviceDetails_qrField_errorIncomplete">Código incompleto</string>
+    <string name="addDeviceDetails_qrField_errorCharacters">Use só letras maiúsculas, números, hífen e ponto</string>
+    <string name="addDeviceDetails_qrField_errorFormat">Código inválido. Confira se foi copiado inteiro</string>
+    <string name="addDeviceDetails_qrField_validHint">Código Matter válido · Fabricante %1$s · Produto %2$s</string>
+    <string name="addDeviceDetails_qrField_warningHint">Código lido, mas com formato incomum. Confira se está certo</string>
+
 
     <!-- deviceDetail -->
     <string name="deviceDetail_deleteButton_description">Excluir dispositivo</string>

@@ -10,6 +10,7 @@ enum class DeviceIcon(
     @StringRes val label: Int,
 ) {
     LIGHTBULB("lightbulb", R.drawable.device_lightbulb, R.string.common_lightbulbIcon_description),
+    LIGHTSTRIP("lightstrip", R.drawable.device_lightstrip, R.string.common_lightbulbIcon_description),
     PLUG("plug", R.drawable.device_plug, R.string.common_plugIcon_description),
     SENSOR("sensor", R.drawable.device_motion_sensor, R.string.common_sensorIcon_description),
     SWITCH("switch", R.drawable.device_switch, R.string.common_switchIcon_description),

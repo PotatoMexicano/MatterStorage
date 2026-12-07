@@ -43,10 +43,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.matterstorage.R
 import com.example.matterstorage.domain.dto.Ecosystem
+import com.example.matterstorage.domain.matter.QrError
 import com.example.matterstorage.view.components.AppScaffold
 import com.example.matterstorage.view.components.EcosystemPicker
 import com.example.matterstorage.view.components.IconPicker
 import com.example.matterstorage.view.components.SuggestionChips
+import java.util.Locale
 
 @Composable
 fun AddDeviceDetailsScreen(
@@ -194,10 +196,10 @@ fun AddDeviceDetailsContent(
                 label = stringResource(R.string.addDeviceDetails_qrField_label),
                 value = uiState.qrCode.removePrefix("MT:"),
                 onValueChange = onQRCodeChange,
-                isError = uiState.qrError,
                 prefix = "MT:",
+                isError = uiState.qrError != null,
                 capitalization = KeyboardCapitalization.Characters,
-                supportingText = if (uiState.qrError) stringResource(R.string.addDeviceDetails_qrField_error) else null
+                supportingText = qrSupportingText(uiState)
             )
 
             FormField(
@@ -338,6 +340,35 @@ fun FormField(
     }
 }
 
+@Composable
+private fun qrSupportingText(state: AddDeviceDetailsUIState): String? {
+    state.qrError?.let { error ->
+        return stringResource(
+            when (error) {
+                QrError.MISSING_PREFIX -> R.string.addDeviceDetails_qrField_errorNotMatter
+                QrError.TOO_SHORT -> R.string.addDeviceDetails_qrField_errorIncomplete
+                QrError.INVALID_CHARACTER -> R.string.addDeviceDetails_qrField_errorCharacters
+                QrError.INVALID_LENGTH,
+                QrError.VALUE_OVERFLOW -> R.string.addDeviceDetails_qrField_errorFormat
+            }
+        )
+    }
+
+    val valid = state.qrValid ?: return null
+
+    return if (valid.warnings.isEmpty()) {
+        stringResource(
+            R.string.addDeviceDetails_qrField_validHint,
+            valid.payload.vendorId.toHex4(),
+            valid.payload.productId.toHex4()
+        )
+    } else {
+        stringResource(R.string.addDeviceDetails_qrField_warningHint)
+    }
+}
+
+private fun Int.toHex4(): String = String.format(Locale.ROOT, "0x%04X", this)
+
 @Preview(showSystemUi = true)
 @Composable
 fun AddDeviceDetailsPreview() {
@@ -345,7 +376,32 @@ fun AddDeviceDetailsPreview() {
         toBack = {},
         uiState = AddDeviceDetailsUIState(
             name = "Lâmpada da sala",
-            qrCode = "MT:Teste"
+            qrCode = "MT:Y.K9042C00KA0648G00"
+        ),
+        suggestions = FormSuggestions(
+            brands = listOf("Tuya", "Sonoff"),
+            rooms = listOf("LivingRoom", "Bedroom", "Garage"),
+            models = listOf("ZB-0012", "ZB-102", "M182")
+        ),
+        onModelChange = {},
+        onSaveClick = {},
+        onQRCodeChange = {},
+        onManualCodeChange = {},
+        onBrandChange = {},
+        onNameChange = {},
+        onRoomChange = {},
+    )
+}
+
+@Preview(showSystemUi = true)
+@Composable
+fun AddDeviceDetailsErrorPreview() {
+    AddDeviceDetailsContent(
+        toBack = {},
+        uiState = AddDeviceDetailsUIState(
+            name = "Lâmpada da sala",
+            qrCode = "MT:Y.K90",
+            qrChecked = true
         ),
         suggestions = FormSuggestions(
             brands = listOf("Tuya", "Sonoff"),
